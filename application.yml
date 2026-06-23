@@ -1,0 +1,20 @@
+ingestion:
+  scheduler-interval-ms: 30000
+  janitor-interval-ms: 60000
+  lock-heartbeat-ms: 30000
+  lock-stale-threshold: PT5M          # >> heartbeat interval: ~10 missed beats before reset
+  processing-stuck-threshold: PT15M   # >> worst-case time between two batch heartbeats
+  max-retries: 3
+  retry-cooldown: PT5M
+  batch-size: 2500
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 2500            # match ingestion.batch-size so merges actually batch
+        order_inserts: true
+        order_updates: true
